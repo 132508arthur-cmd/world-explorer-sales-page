@@ -11,8 +11,8 @@ const upgradeButton = document.getElementById("upgrade-btn");
 const payButton = document.getElementById("pay");
 let selectedPlan = "complete";
 const planInfo = {
-  basic: { name: "Basic Plan", price: "US$6.90" },
-  complete: { name: "Complete Plan", price: "US$9.90" }
+  basic: { name: "Basic Plan", price: "US$4.99" },
+  complete: { name: "Premium Plan", price: "US$9.90" }
 };
 function choosePlan(plan) {
   selectedPlan = plan;
