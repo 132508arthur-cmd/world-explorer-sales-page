@@ -1,5 +1,5 @@
 // Connect the official checkout URLs here when they are supplied.
-const CHECKOUT_URLS = { basic: "", complete: "" };
+const CHECKOUT_URLS = { basic: "https://pay.cakto.com.br/32htm4u", complete: "https://pay.cakto.com.br/32f657w_1598767" };
 const dialog = document.getElementById("checkout");
 const planButtons = document.querySelectorAll(".choose");
 const nameField = document.getElementById("selected-name");
