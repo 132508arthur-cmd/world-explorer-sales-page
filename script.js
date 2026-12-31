@@ -6,7 +6,16 @@ const CHECKOUT_URLS = {
 document.querySelectorAll(".choose[data-plan]").forEach(button => {
   button.addEventListener("click", () => {
     const checkoutUrl = CHECKOUT_URLS[button.dataset.plan];
-    if (checkoutUrl) window.location.href = checkoutUrl;
+    if (checkoutUrl) {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "InitiateCheckout", {
+          content_name: button.dataset.plan === "basic" ? "Basic Plan" : "Premium Plan",
+          currency: "USD",
+          value: button.dataset.plan === "basic" ? 4.99 : 9.90
+        });
+      }
+      window.location.href = checkoutUrl;
+    }
   });
 });
 document.querySelectorAll(".answers button").forEach(button => button.addEventListener("click", () => {
