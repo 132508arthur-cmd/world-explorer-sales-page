@@ -28,8 +28,8 @@ function choosePlan(plan) {
   payButton.textContent = checkoutUrl ? "CONTINUE TO SECURE CHECKOUT →" : "CHECKOUT LINK NOT CONNECTED";
 }
 planButtons.forEach(button => button.addEventListener("click", () => {
-  choosePlan(button.dataset.plan);
-  if (typeof dialog.showModal === "function") dialog.showModal();
+  const url = CHECKOUT_URLS[button.dataset.plan];
+  if (url) window.location.assign(url);
 }));
 upgradeButton.addEventListener("click", () => choosePlan("complete"));
 payButton.addEventListener("click", () => {
