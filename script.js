@@ -1,40 +1,13 @@
-// Connect the official checkout URLs here when they are supplied.
-const CHECKOUT_URLS = { basic: "https://pay.cakto.com.br/32htm4u", complete: "https://pay.cakto.com.br/32f657w_1598767" };
-const dialog = document.getElementById("checkout");
-const planButtons = document.querySelectorAll(".choose");
-const nameField = document.getElementById("selected-name");
-const priceField = document.getElementById("selected-price");
-const titleField = document.getElementById("dialog-title");
-const statusField = document.getElementById("checkout-status");
-const upgradeBox = document.getElementById("upgrade");
-const upgradeButton = document.getElementById("upgrade-btn");
-const payButton = document.getElementById("pay");
-let selectedPlan = "complete";
-const planInfo = {
-  basic: { name: "Basic Plan", price: "US$4.99" },
-  complete: { name: "Premium Plan", price: "US$9.90" }
+// Each plan button opens its own Cakto checkout immediately. No modal or confirmation step.
+const CHECKOUT_URLS = {
+  basic: "https://pay.cakto.com.br/32htm4u",
+  complete: "https://pay.cakto.com.br/32f657w_1598767"
 };
-function choosePlan(plan) {
-  selectedPlan = plan;
-  nameField.textContent = planInfo[plan].name;
-  priceField.textContent = planInfo[plan].price;
-  titleField.textContent = plan === "complete" ? "Your world of discovery awaits!" : "Start with the essentials!";
-  upgradeBox.hidden = plan === "complete";
-  const checkoutUrl = CHECKOUT_URLS[plan];
-  statusField.textContent = checkoutUrl
-    ? "Your official checkout is ready. Payment will be completed securely with our payment provider."
-    : "The official payment link for this plan has not been connected yet. This page will not collect payment details.";
-  payButton.disabled = !checkoutUrl;
-  payButton.textContent = checkoutUrl ? "CONTINUE TO SECURE CHECKOUT →" : "CHECKOUT LINK NOT CONNECTED";
-}
-planButtons.forEach(button => button.addEventListener("click", () => {
-  const url = CHECKOUT_URLS[button.dataset.plan];
-  if (url) window.location.assign(url);
-}));
-upgradeButton.addEventListener("click", () => choosePlan("complete"));
-payButton.addEventListener("click", () => {
-  const url = CHECKOUT_URLS[selectedPlan];
-  if (url) window.location.assign(url);
+document.querySelectorAll(".choose[data-plan]").forEach(button => {
+  button.addEventListener("click", () => {
+    const checkoutUrl = CHECKOUT_URLS[button.dataset.plan];
+    if (checkoutUrl) window.location.href = checkoutUrl;
+  });
 });
 document.querySelectorAll(".answers button").forEach(button => button.addEventListener("click", () => {
   document.querySelectorAll(".answers button").forEach(item => item.classList.remove("selected"));
